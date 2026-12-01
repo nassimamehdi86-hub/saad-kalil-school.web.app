@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متوسطة سعد قليل</title>
+<meta name="theme-color" content="#0f3d5e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f3d5e;--navy2:#0a2c45;--gold:#e8a317;--bg:#eef2f6;--card:#fff;--ink:#17212b;--mut:#66727f;--line:#dbe2ea;--ok:#1f8a5b;--no:#c8452f;--wa:#25a244}
+@media (prefers-color-scheme:dark){:root{--navy:#5fb0e0;--navy2:#0b1620;--bg:#0d141b;--card:#16202a;--ink:#e6edf3;--mut:#93a1ae;--line:#26333f;--ok:#4cc38a;--no:#f0806c}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.hide{display:none!important}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+button{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){button{color:#0b1620}}
+button.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+button.wa{background:var(--wa);color:#fff}
+button.sm{padding:5px 12px;font-size:.85rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.brand{font-family:'Reem Kufi',serif;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--gold);color:#0a2c45;display:grid;place-items:center;font-size:1.4rem}
+/* login */
+#loginV{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.hero{background:var(--navy2);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:14px;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.05) 31px 32px)}
+.hero h1{font-family:'Reem Kufi',serif;font-size:2.8rem;margin:0;line-height:1.2}
+.hero p{margin:0;opacity:.8;max-width:30ch}
+.hero .logo{width:72px;height:72px;border-radius:16px}
+.rule{width:64px;height:4px;background:var(--gold);border-radius:2px}
+.formwrap{display:grid;place-items:center;padding:24px}
+.box{width:100%;max-width:380px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.seg2 button{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.seg2 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.seg2 button.on{color:#0b1620}}
+.box input{margin-bottom:10px}.box>button{width:100%}
+.err{color:var(--no);min-height:1.5em;margin-top:8px}
+@media(max-width:800px){#loginV{grid-template-columns:1fr}.hero{padding:28px 20px}.hero h1{font-size:2rem}}
+/* app */
+#appV{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--navy2);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh}
+#nav{display:flex;flex-direction:column;gap:6px}
+#nav button{background:transparent;color:#cfe0ee;text-align:right;border-radius:10px}
+#nav button.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset -4px 0 0 var(--gold)}
+.who{margin-top:auto;font-size:.9rem}.who button{margin-top:8px;width:100%;background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+main{padding:20px;max-width:900px;width:100%}
+.bar{display:flex;gap:10px;margin-bottom:16px}.bar select{flex:2}.bar input{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1.15rem;margin:0 0 10px}
+.sum{display:flex;gap:18px;font-weight:600;margin-bottom:6px}
+.stu{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stu:last-child{border:0}
+.stu .nm{flex:1;min-width:0;cursor:pointer}.stu small{color:var(--mut);display:block}
+.pts{font-weight:800;min-width:44px;text-align:center;border-radius:8px;padding:2px 8px;background:var(--bg)}
+.seg{display:flex;gap:6px}
+.seg button{background:transparent;color:var(--mut);border:1px solid var(--line);padding:6px 14px}
+.seg .p.on{background:var(--ok);border-color:var(--ok);color:#fff}.seg .a.on{background:var(--no);border-color:var(--no);color:#fff}
+.row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.mut{color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:18px;width:min(560px,100%);max-height:92vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,15,25,.6)}
+.big{font-size:2rem;font-weight:800}
+.rec{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}
+.rec>div{flex:1}.tag{font-weight:800}
+.grid5{display:grid;grid-template-columns:90px repeat(5,1fr);gap:4px;align-items:center;font-size:.9rem}
+.grid5 label{display:flex;gap:4px;align-items:center}.grid5 input{width:auto}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+#toast.on{opacity:1}
+@media(max-width:800px){
+ #appV{grid-template-columns:1fr}
+ .side{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:50;gap:0;align-items:center}
+ .side .brand,.who span{display:none}
+ #nav{flex-direction:row;flex:1}#nav button{flex:1;text-align:center;padding:8px 4px;font-size:.85rem}
+ #nav button.on{box-shadow:inset 0 3px 0 var(--gold)}
+ .who{margin:0}.who button{margin:0;width:auto;padding:8px 10px}
+ main{padding:14px 14px 90px}
+ .m-brand{display:flex!important}
+}
+.m-brand{display:none;margin-bottom:12px;color:var(--navy)}
+</style>
+</head>
+<body>
+
+<div id="loginV">
+  <div class="hero">
+    <img class="logo" src="icon-192.png" alt="">
+    <h1>متوسطة<br>سعد قليل</h1>
+    <div class="rule"></div>
+    <p>متابعة الحضور والغياب، والنقاط والتقويمات، وإشعار الأولياء.</p>
+  </div>
+  <div class="formwrap"><div class="box">
+    <div class="seg2"><button id="rT" class="on">دخول الأساتذة</button><button id="rP">دخول المديرة</button></div>
+    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username">
+    <input id="pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
+    <button id="btnLogin">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </div></div>
+</div>
+
+<div id="appV" class="hide">
+  <aside class="side">
+    <div class="brand"><img class="logo" src="icon-192.png" alt="">متوسطة سعد قليل</div>
+    <nav id="nav"></nav>
+    <div class="who"><span id="whoName"></span><button id="out">خروج</button></div>
+  </aside>
+  <main>
+    <div class="brand m-brand"><img class="logo" src="icon-192.png" alt="">متوسطة سعد قليل</div>
+    <div class="bar" id="bar"><select id="clsSel"></select><input id="day" type="date"></div>
+
+    <section id="vAtt">
+      <div class="card">
+        <div class="sum"><span id="sP" style="color:var(--ok)">حاضر: 0</span><span id="sA" style="color:var(--no)">غائب: 0</span></div>
+        <button id="btnAbs" class="wa" style="width:100%;margin:8px 0 6px">إشعار كل الغائبين</button>
+        <div id="list"></div>
+      </div>
+    </section>
+
+    <section id="vStu" class="hide">
+      <div class="card"><div id="stuList"></div></div>
+      <div class="card">
+        <h2>إضافة تلميذ إلى هذا القسم</h2>
+        <div class="row"><input id="sName" placeholder="الاسم الكامل"><input id="sPhone" placeholder="هاتف الولي (0555123456)" inputmode="tel"></div>
+        <button id="btnAdd">إضافة</button>
+        <h2 style="margin-top:18px">استيراد قسم كامل</h2>
+        <p class="mut" style="margin:0 0 8px">انسخ من Excel عمودين: الاسم ثم هاتف الولي، والصقهما هنا.</p>
+        <textarea id="imp" rows="5"></textarea>
+        <button id="btnImp" style="margin-top:8px">استيراد</button>
+      </div>
+    </section>
+
+    <section id="vAdm" class="hide">
+      <div class="card"><h2>الأساتذة</h2><div id="tList"></div></div>
+      <div class="card">
+        <h2>إضافة أستاذ</h2>
+        <div class="row"><input id="tName" placeholder="اسم الأستاذ"><input id="tEmail" type="email" placeholder="البريد الإلكتروني"></div>
+        <input id="tPass" type="text" placeholder="كلمة سر مؤقتة (6 أحرف على الأقل)" style="margin-bottom:10px">
+        <p class="mut" style="margin:0 0 6px">الأقسام المسندة:</p>
+        <div id="tClasses" style="margin-bottom:12px"></div>
+        <button id="btnT">إنشاء الحساب</button>
+        <div class="err" id="tMsg"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div class="row" style="align-items:center;margin-bottom:4px"><div style="flex:3"><h2 id="dName" style="margin:0"></h2><div class="mut" id="dCls"></div></div><div style="flex:1;text-align:center"><div class="big" id="dPts">0</div><div class="mut">النقاط</div></div></div>
+  <div class="row"><input id="dPhone" placeholder="هاتف الولي" inputmode="tel"><button class="ghost sm" id="dSave" style="flex:0 0 auto">حفظ الرقم</button></div>
+  <div class="card" style="padding:12px">
+    <select id="rType" style="margin-bottom:8px"><option value="points">نقاط (+ أو −)</option><option value="eval">تقويم</option><option value="note">ملاحظة</option></select>
+    <input id="rNum" type="number" placeholder="مثال: 2 أو -1" style="margin-bottom:8px">
+    <select id="rGrade" class="hide" style="margin-bottom:8px"><option>ممتاز</option><option>جيد</option><option>متوسط</option><option>ضعيف</option></select>
+    <textarea id="rText" rows="2" placeholder="السبب أو الملاحظة"></textarea>
+    <div class="row" style="margin:8px 0 0"><button id="rSave">حفظ</button><button id="rSaveWa" class="wa">حفظ وإشعار الولي</button></div>
+  </div>
+  <div id="recs"></div>
+  <button class="ghost" id="dClose" style="width:100%;margin-top:10px">إغلاق</button>
+</dialog>
+<dialog id="dAbs">
+  <h2>إشعار أولياء الغائبين</h2>
+  <p class="mut" style="margin:0 0 8px">اضغط واتساب أو SMS لكل تلميذ، فيُفتح التطبيق برسالة جاهزة ثم تضغط «إرسال». يُعلَّم الصف بعد الضغط.</p>
+  <div id="absList"></div>
+  <button class="ghost" id="aClose" style="width:100%;margin-top:10px">إغلاق</button>
+</dialog>
+<div id="toast"></div>
+
+<script type="module">
+// ===== ضع إعدادات Firebase الخاصة بك هنا =====
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+const CC = "213"; // مفتاح الدولة (الجزائر)
+// ==============================================
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {getFirestore,collection,addDoc,doc,setDoc,getDoc,updateDoc,deleteDoc,onSnapshot,query,where,writeBatch,increment,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const fapp=initializeApp(firebaseConfig),auth=getAuth(fapp),db=getFirestore(fapp);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LV=['الأولى','الثانية','الثالثة','الرابعة'];
+const clsName=c=>{const[l,s]=c.split('/');return `${LV[l-1]} متوسط — قسم ${s}`};
+const ALL=[];for(let l=1;l<=4;l++)for(let s=1;s<=5;s++)ALL.push(l+'/'+s);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let me=null,want='teacher',justLogged=false,students=[],marks={},cur=null,view='att',u1,u2,u3,u4;
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
+function phone(p){let d=(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d=CC+d.slice(1);return d}
+function wa(s,msg){const p=phone(s.parentPhone);if(!p){toast('أضف هاتف الولي أولاً');return}
+  window.open('https://wa.me/'+p+'?text='+encodeURIComponent(msg+'\n\nمتوسطة سعد قليل'),'_blank')}
+const absMsg=s=>head(s)+`نُعلمكم بغياب ابنكم(ابنتكم) اليوم ${$('day').value}. نرجو تبرير الغياب.`;
+function sms(s,msg){const p=phone(s.parentPhone);if(!p){toast('أضف هاتف الولي أولاً');return}
+  location.href='sms:+'+p+'?&body='+encodeURIComponent(msg+'\n\nمتوسطة سعد قليل')}
+const head=s=>`السيد(ة) ولي أمر التلميذ(ة) ${s.name}،\n`;
+
+/* ---------- الدخول ---------- */
+$('day').value=today();
+$('rT').onclick=()=>{want='teacher';$('rT').classList.add('on');$('rP').classList.remove('on')};
+$('rP').onclick=()=>{want='principal';$('rP').classList.add('on');$('rT').classList.remove('on')};
+$('btnLogin').onclick=async()=>{
+  $('loginErr').textContent='';justLogged=true;
+  try{await signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value)}
+  catch(e){justLogged=false;$('loginErr').textContent='البريد أو كلمة السر غير صحيحة'}
+};
+$('out').onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  if(!u){me=null;[u1,u2,u3,u4].forEach(f=>f&&f());$('loginV').classList.remove('hide');$('appV').classList.add('hide');return}
+  let snap;try{snap=await getDoc(doc(db,'users',u.uid))}catch(e){}
+  if(!snap||!snap.exists()){justLogged=false;await signOut(auth);$('loginErr').textContent='هذا الحساب غير مفعّل لدى الإدارة';return}
+  me=snap.data();
+  if(justLogged&&me.role!==want){justLogged=false;await signOut(auth);
+    $('loginErr').textContent=want==='principal'?'هذا الحساب ليس حساب المديرة':'هذا حساب المديرة، اختر «دخول المديرة»';return}
+  justLogged=false;startApp();
+});
+
+function startApp(){
+  $('loginV').classList.add('hide');$('appV').classList.remove('hide');
+  $('whoName').textContent=me.name||'';
+  const P=me.role==='principal';
+  const tabs=[['att','الغياب'],['stu','التلاميذ']];if(P)tabs.push(['adm','الأساتذة']);
+  $('nav').innerHTML=tabs.map(t=>`<button data-v="${t[0]}">${t[1]}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+  const cl=P?ALL:(me.classes||[]);
+  $('clsSel').innerHTML=cl.length?cl.map(c=>`<option value="${c}">${clsName(c)}</option>`).join(''):'<option value="">لم تُسنَد إليك أقسام بعد</option>';
+  go('att');
+}
+function go(v){
+  view=v;
+  ['att','stu','adm'].forEach(x=>$('v'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hide',x!==v));
+  $('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('bar').classList.toggle('hide',v==='adm');
+  if(v==='adm')watchTeachers();else watchStudents();
+}
+
+/* ---------- التلاميذ والغياب ---------- */
+const cls=()=>$('clsSel').value;
+function watchStudents(){
+  u1&&u1();u2&&u2();
+  if(!cls()){students=[];render();return}
+  u1=onSnapshot(query(collection(db,'students'),where('class','==',cls())),s=>{
+    students=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+    render();if(cur&&$('dlg').open){const n=students.find(x=>x.id===cur.id);if(n){cur=n;$('dPts').textContent=n.points||0}}
+  });
+  u2=onSnapshot(query(collection(db,'attendance'),where('date','==',$('day').value),where('class','==',cls())),s=>{
+    marks={};s.docs.forEach(d=>marks[d.data().studentId]=d.data().status);render();
+  });
+}
+$('clsSel').onchange=watchStudents;$('day').onchange=watchStudents;
+
+function render(){
+  const empty='<p class="mut">لا تلاميذ في هذا القسم. أضفهم من تبويب «التلاميذ».</p>';
+  if(view==='att'){
+    let p=0,a=0;$('list').innerHTML=students.length?'':empty;
+    students.forEach(s=>{
+      const m=marks[s.id];if(m==='present')p++;if(m==='absent')a++;
+      const el=document.createElement('div');el.className='stu';
+      el.innerHTML=`<div class="nm"><b>${esc(s.name)}</b></div>
+        ${m==='absent'?'<button class="wa sm w">واتساب</button><button class="ghost sm s">SMS</button>':''}
+        <div class="seg"><button class="p ${m==='present'?'on':''}">حاضر</button><button class="a ${m==='absent'?'on':''}">غائب</button></div>`;
+      el.querySelector('.nm').onclick=()=>openStu(s);
+      el.querySelector('.p').onclick=()=>mark(s,'present');
+      el.querySelector('.a').onclick=()=>mark(s,'absent');
+      const w=el.querySelector('.w');if(w){w.onclick=()=>wa(s,absMsg(s));el.querySelector('.s').onclick=()=>sms(s,absMsg(s))}
+      $('list').appendChild(el);
+    });
+    $('sP').textContent='حاضر: '+p;$('sA').textContent='غائب: '+a;
+  }else if(view==='stu'){
+    $('stuList').innerHTML=students.length?'':empty;
+    students.forEach(s=>{
+      const el=document.createElement('div');el.className='stu';
+      el.innerHTML=`<div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parentPhone||'بدون هاتف الولي')}</small></div><span class="pts">${s.points||0}</span><button class="ghost sm">الملف</button>`;
+      el.querySelector('button').onclick=()=>openStu(s);el.querySelector('.nm').onclick=()=>openStu(s);
+      $('stuList').appendChild(el);
+    });
+  }
+}
+async function mark(s,status){
+  try{await setDoc(doc(db,'attendance',`${$('day').value}_${s.id}`),
+    {date:$('day').value,studentId:s.id,class:s.class,status,source:'manual',by:auth.currentUser.uid,at:serverTimestamp()})}
+  catch(e){toast('لم يُحفظ، تحقق من الاتصال')}
+}
+$('btnAdd').onclick=async()=>{
+  const name=$('sName').value.trim();if(!name||!cls()){toast('الاسم مطلوب');return}
+  try{await addDoc(collection(db,'students'),{name,class:cls(),parentPhone:$('sPhone').value.trim(),points:0,createdAt:serverTimestamp()});
+    $('sName').value='';$('sPhone').value='';toast('تمت الإضافة')}catch(e){toast('تعذّرت الإضافة')}
+};
+$('btnImp').onclick=async()=>{
+  const rows=$('imp').value.split('\n').map(l=>l.split(/\t|;|,/).map(x=>x.trim())).filter(r=>r[0]).slice(0,200);
+  if(!rows.length||!cls()){toast('الصق الأسماء أولاً');return}
+  try{const b=writeBatch(db);
+    rows.forEach(r=>b.set(doc(collection(db,'students')),{name:r[0],class:cls(),parentPhone:r[1]||'',points:0,createdAt:serverTimestamp()}));
+    await b.commit();$('imp').value='';toast('تم استيراد '+rows.length+' تلميذ')}catch(e){toast('فشل الاستيراد')}
+};
+
+/* ---------- إشعار الغائبين ---------- */
+$('btnAbs').onclick=()=>{
+  const ab=students.filter(s=>marks[s.id]==='absent');
+  if(!ab.length){toast('لا غائبين مسجّلين في هذا القسم');return}
+  $('absList').innerHTML='';
+  ab.forEach(s=>{
+    const el=document.createElement('div');el.className='stu';
+    el.innerHTML=`<div class="nm" style="cursor:default"><b>${esc(s.name)}</b><small>${s.parentPhone?esc(s.parentPhone):'بدون هاتف الولي'}</small></div>
+      <span class="ok hide" style="color:var(--ok);font-weight:800">تم ✓</span>
+      <button class="wa sm w">واتساب</button><button class="ghost sm s">SMS</button>`;
+    const done=()=>{el.querySelector('.ok').classList.remove('hide');el.style.opacity='.6'};
+    el.querySelector('.w').onclick=()=>{if(s.parentPhone){wa(s,absMsg(s));done()}else toast('أضف هاتف الولي أولاً')};
+    el.querySelector('.s').onclick=()=>{if(s.parentPhone){sms(s,absMsg(s));done()}else toast('أضف هاتف الولي أولاً')};
+    $('absList').appendChild(el);
+  });
+  $('dAbs').showModal();
+};
+$('aClose').onclick=()=>$('dAbs').close();
+
+/* ---------- ملف التلميذ ---------- */
+function openStu(s){
+  cur=s;$('dName').textContent=s.name;$('dCls').textContent=clsName(s.class);$('dPts').textContent=s.points||0;
+  $('dPhone').value=s.parentPhone||'';$('rText').value='';$('rNum').value='';typeUI();
+  u3&&u3();
+  u3=onSnapshot(query(collection(db,'records'),where('studentId','==',s.id),where('class','==',s.class)),q=>{
+    const r=q.docs.map(d=>d.data()).sort((a,b)=>(b.at?.seconds||9e9)-(a.at?.seconds||9e9));
+    $('recs').innerHTML=r.length?r.map(x=>`<div class="rec"><div><span class="tag" style="color:${x.type==='points'?(x.value<0?'var(--no)':'var(--ok)'):'var(--navy)'}">${
+      x.type==='points'?(x.value>0?'+':'')+x.value+' نقطة':x.type==='eval'?'تقويم: '+esc(x.value):'ملاحظة'}</span>
+      <div>${esc(x.text)}</div><small class="mut">${esc(x.byName||'')} · ${esc(x.date)}</small></div></div>`).join(''):'<p class="mut">لا سجلات بعد.</p>';
+  });
+  $('dlg').showModal();
+}
+$('dClose').onclick=()=>{u3&&u3();$('dlg').close()};
+$('dSave').onclick=async()=>{try{await updateDoc(doc(db,'students',cur.id),{parentPhone:$('dPhone').value.trim()});cur.parentPhone=$('dPhone').value.trim();toast('تم حفظ الرقم')}catch(e){toast('تعذّر الحفظ')}};
+function typeUI(){const t=$('rType').value;$('rNum').classList.toggle('hide',t!=='points');$('rGrade').classList.toggle('hide',t!=='eval')}
+$('rType').onchange=typeUI;
+async function saveRec(notify){
+  const type=$('rType').value,text=$('rText').value.trim();let value=null;
+  if(type==='points'){value=parseInt($('rNum').value);if(!value){toast('اكتب عدد النقاط');return}}
+  else if(type==='eval')value=$('rGrade').value;
+  else if(!text){toast('اكتب الملاحظة');return}
+  try{
+    const b=writeBatch(db);
+    b.set(doc(collection(db,'records')),{studentId:cur.id,class:cur.class,type,value,text,by:auth.currentUser.uid,byName:me.name||'',date:today(),at:serverTimestamp()});
+    if(type==='points')b.update(doc(db,'students',cur.id),{points:increment(value)});
+    await b.commit();toast('تم الحفظ');
+    if(notify){
+      const m=type==='points'?(value>0?`حصل ابنكم(ابنتكم) على ${value} نقطة إيجابية`:`سُجّلت على ابنكم(ابنتكم) ${Math.abs(value)} نقطة سلبية`)
+        :type==='eval'?`تقويم ابنكم(ابنتكم): ${value}`:'ملاحظة من الأستاذ(ة)';
+      wa(cur,head(cur)+m+(text?`\nالسبب: ${text}`:'')+'.');
+    }
+    $('rText').value='';$('rNum').value='';
+  }catch(e){toast('تعذّر الحفظ')}
+}
+$('rSave').onclick=()=>saveRec(false);$('rSaveWa').onclick=()=>saveRec(true);
+
+/* ---------- الأساتذة (المديرة) ---------- */
+$('tClasses').innerHTML=[1,2,3,4].map(l=>`<div class="grid5"><b>${LV[l-1]}</b>${[1,2,3,4,5].map(s=>`<label><input type="checkbox" value="${l}/${s}">${s}</label>`).join('')}</div>`).join('');
+function watchTeachers(){
+  u4&&u4();
+  u4=onSnapshot(query(collection(db,'users'),where('role','==','teacher')),s=>{
+    $('tList').innerHTML=s.docs.length?'':'<p class="mut">لا أساتذة بعد.</p>';
+    s.docs.forEach(d=>{const t=d.data();const el=document.createElement('div');el.className='stu';
+      el.innerHTML=`<div class="nm" style="cursor:default"><b>${esc(t.name)}</b><small>${esc(t.email||'')} · ${(t.classes||[]).map(c=>c).join('، ')||'بدون أقسام'}</small></div><button class="ghost sm">إيقاف</button>`;
+      el.querySelector('button').onclick=async()=>{if(confirm('إيقاف حساب '+t.name+'؟'))await deleteDoc(doc(db,'users',d.id))};
+      $('tList').appendChild(el)});
+  });
+}
+let sec;
+$('btnT').onclick=async()=>{
+  const name=$('tName').value.trim(),email=$('tEmail').value.trim(),pw=$('tPass').value;
+  const classes=[...$('tClasses').querySelectorAll('input:checked')].map(i=>i.value);
+  if(!name||!email||pw.length<6||!classes.length){$('tMsg').textContent='أكمل الاسم والبريد وكلمة سر من 6 أحرف وقسماً واحداً على الأقل';return}
+  $('tMsg').textContent='';
+  try{
+    sec=sec||initializeApp(firebaseConfig,'sec');const a2=getAuth(sec);
+    const c=await createUserWithEmailAndPassword(a2,email,pw);
+    await setDoc(doc(db,'users',c.user.uid),{role:'teacher',name,email,classes});
+    await signOut(a2);
+    ['tName','tEmail','tPass'].forEach(i=>$(i).value='');$('tClasses').querySelectorAll('input').forEach(i=>i.checked=false);
+    toast('تم إنشاء حساب '+name);
+  }catch(e){$('tMsg').textContent=e.code==='auth/email-already-in-use'?'هذا البريد مستعمل مسبقاً':'تعذّر إنشاء الحساب'}
+};
+</script>
+</body>
+</html>
